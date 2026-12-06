@@ -182,6 +182,11 @@ section[data-framer-name="Steps"] .framer-8EooT[data-framer-name="Phone"] > [dat
     var(--safetails-delay) backwards;
 }
 
+.framer-r6dfji-container[data-safetails-entrance],
+nav.framer-G3xzv [data-safetails-entrance] {
+  animation: none;
+}
+
 @keyframes safetails-entrance {
   from {
     opacity: var(--safetails-from-opacity);

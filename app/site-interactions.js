@@ -36,9 +36,6 @@ function connectNavigation(root, signal) {
     panel.id = 'mobile-navigation-' + index;
     panel.dataset.safetailsMenu = '';
     panel.hidden = true;
-    for (const element of panel.querySelectorAll('[data-safetails-entrance]')) {
-      element.removeAttribute('data-safetails-entrance');
-    }
     const homeLink = document.createElement('a');
     homeLink.className = 'site-nav-button';
     homeLink.href = '/';

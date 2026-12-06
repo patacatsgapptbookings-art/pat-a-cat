@@ -7,13 +7,22 @@
     view-transition-name: site-navigation;
   }
 
-  ::view-transition-group(root),
-  ::view-transition-group(site-navigation) {
+  ::view-transition-group(root) {
     animation-duration: 300ms;
   }
 
   ::view-transition-group(site-navigation) {
+    animation: none;
     z-index: 1;
+  }
+
+  ::view-transition-old(site-navigation) {
+    display: none;
+  }
+
+  ::view-transition-new(site-navigation) {
+    animation: none;
+    mix-blend-mode: normal;
   }
 
   ::view-transition-old(root) {
