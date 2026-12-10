@@ -4,6 +4,13 @@ import SiteInteractions from '../site-interactions';
 
 export const dynamicParams = false;
 
+const shareImage = {
+  url: '/images/brand/pat-a-cat-share.png',
+  width: 600,
+  height: 600,
+  alt: 'Pat-A-Cat logo',
+};
+
 export function generateStaticParams() {
   return sitePaths.map((pathname) => ({ slug: pathname.split('/').filter(Boolean) }));
 }
@@ -15,6 +22,19 @@ export async function generateMetadata({ params }) {
     title: page.title,
     description: page.description,
     icons: page.icon ? { icon: page.icon, apple: page.icon } : undefined,
+    openGraph: {
+      type: 'website',
+      siteName: 'Pat-A-Cat',
+      title: page.title,
+      description: page.description,
+      images: [shareImage],
+    },
+    twitter: {
+      card: 'summary',
+      title: page.title,
+      description: page.description,
+      images: [shareImage],
+    },
   };
 }
 

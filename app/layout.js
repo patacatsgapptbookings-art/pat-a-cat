@@ -2,6 +2,12 @@ import './interactions.css';
 import './page-transitions.css';
 import './brand.css';
 
+const siteUrl = process.env.SITE_URL?.trim();
+
+export const metadata = {
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" dir="ltr">
