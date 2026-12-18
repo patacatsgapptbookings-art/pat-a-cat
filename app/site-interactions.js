@@ -227,6 +227,57 @@ function connectForms(root, signal) {
   }
 }
 
+function connectBookingCalendar(root) {
+  const calendar = root.querySelector('[data-booking-path]');
+  if (!calendar) return;
+
+  const origin = 'https://app.cal.com';
+  if (!window.Cal) {
+    // Cal.com's embed script processes this queue when it loads.
+    const cal = (...command) => cal.q.push(command);
+    cal.q = [];
+    cal.ns = {};
+    cal.loaded = true;
+    window.Cal = cal;
+
+    const script = document.createElement('script');
+    script.src = `${origin}/embed/embed.js`;
+    script.addEventListener('error', () => {
+      if (window.Cal === cal) delete window.Cal;
+      script.remove();
+    }, { once: true });
+    document.head.append(script);
+  }
+
+  const brand = getComputedStyle(calendar);
+  const ink = brand.getPropertyValue('--brand-ink').trim();
+  const teal = brand.getPropertyValue('--brand-teal-dark').trim();
+  const paper = brand.getPropertyValue('--brand-paper').trim();
+  const mint = brand.getPropertyValue('--brand-mint').trim();
+
+  window.Cal('init', { origin });
+  window.Cal('inline', {
+    elementOrSelector: calendar,
+    calLink: calendar.dataset.bookingPath,
+    config: { layout: 'month_view', theme: 'light' },
+  });
+  window.Cal('ui', {
+    theme: 'light',
+    cssVarsPerTheme: {
+      light: {
+        'cal-bg': paper,
+        'cal-bg-subtle': mint,
+        'cal-bg-emphasis': mint,
+        'cal-text': ink,
+        'cal-text-emphasis': ink,
+        'cal-brand': teal,
+        'cal-brand-emphasis': ink,
+        'cal-brand-text': paper,
+      },
+    },
+  });
+}
+
 export default function SiteInteractions({ markup }) {
   const container = useRef(null);
 
@@ -239,6 +290,7 @@ export default function SiteInteractions({ markup }) {
     connectSlideshows(root, signal);
     connectMarquees(root);
     connectForms(root, signal);
+    connectBookingCalendar(root);
     connectScrollEffects(root, signal);
     return () => controller.abort();
   }, []);
